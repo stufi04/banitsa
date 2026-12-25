@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<title>Баница с късмети</title>
+<meta name="description" content="Завърти баницата и изтегли късмета си. Spin the banitsa and draw your New Year's fortune.">
+<meta property="og:title" content="Баница с късмети">
+<meta property="og:description" content="Завърти тавата и изтегли своя късмет. Spin the pan and draw your fortune.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="banitsa.app">
+<meta property="og:image" content="https://banitsa.app/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Баница с късмети / Banitsa with fortunes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23c97a22'/><path d='M16 16a4 4 0 1 1 4 4 8 8 0 1 1 4-8' fill='none' stroke='%23ffe3a0' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<div class="stitch"></div>
+<div class="bar">
+<div class="left">
+<a id="home" href="./" data-a="home" hidden><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.500 11.500h3V20h5v-5.500h3V20h5v-8.500h3z" fill="currentColor"/></svg></i><span>banitsa.app</span></a>
+<button id="about" data-a="info" aria-haspopup="dialog"><i aria-hidden="true">i</i><span data-t="info"></span></button>
+</div>
+<a class="tip" id="tip" data-a="tip" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h14v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="currentColor"/><path d="M17 8h1.500a3 3 0 0 1 0 6H17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 15.500C5.500 12.500 6.500 9 8.500 9q1 0 1.500 1 .5-1 1.500-1c2 0 3 3.500-1.500 6.500z" fill="#c8202f"/></svg><span class="full" data-t="tip"></span><span class="short" data-t="tipShort"></span></a>
+<nav id="lang" data-a="language">
+ <button data-l="bg" lang="bg" title="Български">BG</button><button data-l="en" lang="en" title="English">EN</button><button data-l="es" lang="es" title="Español">ES</button>
+ <label id="langpick"><b id="langnow" aria-hidden="true"></b><select data-a="language"><option value="bg" lang="bg">Български</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select></label>
+</nav>
+</div>
+
+<main id="table" hidden>
+ <div class="top">
+  <h1 id="title"></h1>
+  <p data-t="lead"></p>
+  <div id="kind" role="group" data-a="filling">
+   <button data-k="cheese"><i></i><span data-t="cheese"></span></button><button data-k="leek"><i></i><span data-t="leek"></span></button><button data-k="pumpkin"><i></i><span data-t="pumpkin"></span></button>
+  </div>
+ </div>
+ <canvas id="pan" tabindex="0" role="application" data-a="pan"></canvas>
+ <div class="low">
+  <label id="who" hidden><span data-t="who"></span><input id="guest" maxlength="30" autocomplete="given-name" data-p="name"></label>
+  <div class="act">
+   <button class="btn" id="spin"></button>
+   <button class="btn alt" id="take" data-t="take" disabled></button>
+  </div>
+  <p id="say" aria-live="polite"></p>
+  <section id="promo">
+   <h2 id="ptitle" data-t="promo"></h2>
+   <p id="ptext" data-t="promoText"></p>
+   <a class="btn" id="pmake" href="new" data-t="make"></a>
+   <a class="link" id="visit" href="./" data-t="visit" hidden></a>
+   <button class="link site" data-t="site"></button>
+  </section>
+  <div id="drawn" role="group" data-a="drawn"></div>
+  <ul id="guests" data-a="guests"></ul>
+  <section class="panel" id="invite" hidden>
+   <h2 data-t="invite"></h2>
+   <p data-t="inviteText"></p>
+   <div class="row"><input id="url" readonly data-a="link"><button class="btn" id="copy" data-t="copy"></button></div>
+   <button class="btn" id="share" data-t="share" hidden></button>
+   <div id="hostbox" hidden>
+    <button class="link" id="hostlink" data-t="hostLink"></button>
+    <p data-t="hostText"></p>
+    <button class="link" id="del" data-t="del"></button>
+   </div>
+  </section>
+ </div>
+</main>
+
+<section class="make" id="make" hidden>
+ <h1 data-t="make"></h1>
+ <p data-t="makeText"></p>
+ <form id="form">
+  <div class="two">
+   <label><span data-t="bname"></span> <small data-t="optional"></small><input id="mtitle" maxlength="60" data-p="example"></label>
+   <label><span data-t="pieces"></span> <small data-t="range"></small><input id="size" type="number" inputmode="numeric" min="2" max="30" value="8" required></label>
+  </div>
+  <div>
+   <h2 data-t="fortunes"></h2>
+   <p data-t="fortunesText"></p>
+   <div id="rows"></div>
+  </div>
+  <div><button class="btn" id="bake" data-t="bake"></button> <p class="err" id="merr" role="alert"></p></div>
+ </form>
+</section>
+
+<section class="make" id="gone" hidden>
+ <h1 id="gtitle" data-t="gone"></h1>
+ <p id="gtext" data-t="goneText"></p>
+ <p><a class="link" href="./" data-t="solo"></a></p>
+</section>
+<footer class="tip" hidden><p data-t="tipText"></p><a class="link" target="_blank" rel="noopener" data-t="tip"></a></footer>
+<div class="stitch"></div>
+</div>
+
+<dialog id="dlg" aria-labelledby="name">
+ <div class="open"><canvas id="L" width="400" height="400"></canvas><canvas id="R" width="400" height="400"></canvas><div id="charm"></div></div>
+ <div class="note"><p id="for"></p><h2 id="name"></h2><p id="text"></p>
+ <button class="btn" id="close" data-t="close"></button>
+ <p class="tip enjoy" hidden><span data-t="enjoyed"></span> <a target="_blank" rel="noopener" data-t="tip"></a></p></div>
+</dialog>
+<dialog id="info" aria-labelledby="ititle">
+ <div class="sheet">
+  <h2 id="ititle" data-t="infoTitle" tabindex="-1" autofocus></h2>
+  <p class="big" data-t="infoFor"></p>
+  <h3 data-t="infoTradition"></h3>
+  <p data-t="infoTradition1"></p><p data-t="infoTradition2"></p><p data-t="infoTradition3"></p>
+  <h3 data-t="infoHow"></h3>
+  <ol><li data-t="infoHow1"></li><li data-t="infoHow2"></li><li data-t="infoHow3"></li></ol>
+  <p data-t="infoTip"></p>
+  <p data-t="infoData"></p>
+  <p class="tip" hidden><span data-t="tipText"></span> <a target="_blank" rel="noopener" data-t="tip"></a></p>
+  <div class="act"><a class="btn" id="imake" href="new" data-t="make"></a><button class="btn alt" id="iclose" data-t="infoClose"></button></div>
+  <button class="link site" data-t="site"></button>
+ </div>
+</dialog>
+<dialog id="tipbox" data-a="tip">
+ <div class="bar2"><a target="_blank" rel="noopener" id="tipout" data-t="tipOut"></a><button class="btn alt" id="tipclose" data-t="infoClose"></button></div>
+ <p id="tipwait" data-t="tipWait"></p>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

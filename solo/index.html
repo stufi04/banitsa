@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Баница с късмети</title>
+<meta name="claude:search" content="A playful Bulgarian New Year's banitsa with fortunes (баница с късмети). A golden coiled pie turns in its pan on a red embroidered tablecloth; spin it, take a piece, and the piece breaks open to reveal an illustrated charm and a fortune in Bulgarian and English. Similar to a fortune cookie or a wheel of fortune.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--red:#a3121f;--deep:#6d0915;--white:#fffaf0;--ink:#3a0d10;--gold:#ffc94d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--white);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.page{min-height:100%;display:flex;flex-direction:column}
+.stitch{height:44px;flex:none;background:var(--white) center/auto 44px repeat-x}
+main{flex:1;width:100%;max-width:1240px;margin:auto;padding:20px max(16px,4vw);display:grid;gap:4px 40px;justify-items:center;align-content:center;text-align:center}
+h1{font:400 clamp(32px,5.4vw,52px)/1.05 "Yeseva One",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+p{margin:0;max-width:44ch;text-wrap:balance}
+.en{opacity:.88}
+#pan{display:block;width:min(100%,58vh,620px);min-width:min(100%,300px);aspect-ratio:1;cursor:pointer;touch-action:manipulation;border-radius:50%}
+.act{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.btn{min-height:56px;padding:8px 24px;border-radius:14px;background:var(--gold);color:var(--ink);font-weight:700;font-size:19px;line-height:1.15;box-shadow:0 4px 0 #b87a12}
+.btn small{display:block;font-weight:500;font-size:14px}
+.btn.alt{background:var(--white);box-shadow:0 4px 0 #cdb9a0}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.btn:disabled{background:var(--deep);color:#e9b9b4;box-shadow:none;cursor:default}
+:focus-visible{outline:3px solid var(--white);outline-offset:4px}
+#say{min-height:3em;margin-top:14px}
+#drawn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;min-height:52px}
+#drawn button{width:52px;height:52px;padding:7px;border-radius:50%;background:var(--white)}
+svg{display:block;width:100%;height:100%}
+@media(min-width:900px){
+ main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);text-align:left;justify-items:start}
+ #pan{grid-column:2;grid-row:1/3;width:min(100%,82vh,700px);justify-self:center;align-self:center}
+ .top{align-self:end}.low{align-self:start;margin-top:20px}.act,#drawn{justify-content:flex-start}
+}
+dialog{border:0;padding:0;background:none;color:var(--ink);width:min(420px,calc(100vw - 32px));max-height:none;overflow:visible;margin:auto;text-align:center}
+dialog::backdrop{background:#4a0510e6}
+.open{position:relative;height:210px}
+.open canvas{position:absolute;left:50%;top:0;width:200px;height:200px;margin-left:-100px;transform-origin:50% 90%}
+#charm{position:absolute;left:50%;top:10px;width:168px;height:168px;margin-left:-84px;padding:26px;border-radius:50%;background:var(--white);box-shadow:0 0 0 8px var(--gold)}
+.note{background:var(--white);padding:26px 24px 24px;border-radius:4px;transform-origin:top}
+.note h2{font:400 36px/1.05 "Yeseva One",Georgia,serif;margin:0 0 10px;color:var(--red)}
+.note p{margin:0 auto;font-size:20px;line-height:1.3}
+.note .en{font-size:17px;margin:8px auto 20px}
+.note .btn:focus-visible{outline-color:var(--red)}
+dialog[open] #L{animation:l .8s .5s both cubic-bezier(.3,1.3,.5,1)}
+dialog[open] #R{animation:r .8s .5s both cubic-bezier(.3,1.3,.5,1)}
+dialog[open] #charm{animation:pop .7s .75s both cubic-bezier(.3,1.5,.5,1)}
+dialog[open] .note{animation:fold .5s 1.15s both ease-out}
+@keyframes l{from{transform:none}to{transform:translateX(-84px) rotate(-24deg)}}
+@keyframes r{from{transform:none}to{transform:translateX(84px) rotate(24deg)}}
+@keyframes pop{from{transform:translateY(50px) scale(0)}to{transform:none}}
+@keyframes fold{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){dialog[open] *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="stitch"></div>
+<main>
+ <div class="top">
+  <h1>Баница с късмети</h1>
+  <p>Завърти тавата и вземи парчето, което спре пред теб.</p>
+  <p class="en" lang="en">Spin the pan and take the piece that stops in front of you.</p>
+ </div>
+ <canvas id="pan" tabindex="0" role="application" aria-label="Баница с 12 парчета. Banitsa with 12 pieces. Left and right arrows choose a piece, Enter takes it."></canvas>
+ <div class="low">
+  <div class="act">
+   <button class="btn" id="spin">Завърти<small lang="en">Spin</small></button>
+   <button class="btn alt" id="take" disabled>Вземи парчето<small lang="en">Take the piece</small></button>
+  </div>
+  <p id="say" aria-live="polite"></p>
+  <div id="drawn" aria-label="Изтеглени късмети / Fortunes drawn"></div>
+ </div>
+</main>
+<div class="stitch"></div>
+</div>
+<dialog id="dlg" aria-labelledby="name">
+ <div class="open"><canvas id="L" width="400" height="400"></canvas><canvas id="R" width="400" height="400"></canvas><div id="charm"></div></div>
+ <div class="note"><h2 id="name"></h2><p id="bg"></p><p class="en" id="en" lang="en"></p>
+ <button class="btn" id="close">Наздраве!<small lang="en">Back to the table</small></button></div>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i), TAU=Math.PI*2, N=12, S=TAU/N, FRONT=Math.PI/2;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+// Each charm: name, Bulgarian fortune, English fortune, 64x64 drawing
+const r='#c8202f',g='#f2b632',d='#3a0d10',gr='#3f8f4a',b='#2f6f9f',br='#8a4b22';
+const charms=[
+['Здраве','Дрянова пръчица: здраве, яко като дрян, през цялата година!','Health. A dogwood twig: strong as dogwood all year long!',`<path d="M12 58Q30 38 50 8M29 37Q20 28 12 28M37 27Q48 28 54 24" fill="none" stroke="${br}" stroke-width="4" stroke-linecap="round"/><g fill="${g}"><circle cx="12" cy="27" r="6"/><circle cx="50" cy="8" r="6"/><circle cx="55" cy="24" r="6"/></g><ellipse cx="40" cy="42" rx="6" ry="8" fill="${r}"/><ellipse cx="23" cy="15" rx="5" ry="7" fill="${r}"/>`],
+['Любов','Голяма любов чука на вратата ти.','Love. A great love is knocking at your door.',`<path d="M32 57C4 38 4 12 19 10q9-1 13 9 4-10 13-9c15 2 15 28-13 47z" fill="${r}"/><path d="M14 27q0-9 7-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`],
+['Пари','Кесията ти ще е пълна цяла година.','Money. Your purse will stay full all year.',`<ellipse cx="32" cy="50" rx="22" ry="9" fill="#b87a12"/><ellipse cx="32" cy="44" rx="22" ry="9" fill="${g}"/><ellipse cx="32" cy="38" rx="22" ry="9" fill="#b87a12"/><ellipse cx="32" cy="32" rx="22" ry="9" fill="${g}"/><circle cx="34" cy="17" r="14" fill="${g}" stroke="#b87a12" stroke-width="3"/><path d="M34 10v14" stroke="#b87a12" stroke-width="4" stroke-linecap="round"/>`],
+['Пътуване','Стягай куфара, чака те далечен път.','Travel. Pack your suitcase, a long journey awaits.',`<path d="M23 18V9h18v9" fill="none" stroke="${d}" stroke-width="4"/><rect x="6" y="18" width="52" height="36" rx="6" fill="${b}"/><path d="M17 18v36M47 18v36" stroke="${g}" stroke-width="5"/><circle cx="32" cy="35" r="7" fill="${r}"/>`],
+['Нов дом','Нов дом, нов късмет: ключът е твой.','A new home. The key is already yours.',`<path d="M12 30v27h40V30L32 12z" fill="${g}"/><path d="M5 33L32 8l27 25" fill="none" stroke="${r}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="26" y="38" width="13" height="19" fill="${br}"/><circle cx="35" cy="48" r="1.6" fill="#fff"/>`],
+['Бебе','Щъркелът вече пита за адреса: ще има бебе в рода!','A baby. The stork is asking for directions to your family.',`<circle cx="32" cy="46" r="12" fill="none" stroke="${b}" stroke-width="5"/><path d="M24 22q-2-16 8-16t8 16z" fill="${g}"/><rect x="10" y="21" width="44" height="14" rx="7" fill="${r}"/>`],
+['Сватба','Тази година ще се вие хоро на сватба.','A wedding. This year you will dance the horo at one.',`<circle cx="23" cy="40" r="15" fill="none" stroke="${g}" stroke-width="6"/><circle cx="42" cy="40" r="15" fill="none" stroke="#b87a12" stroke-width="6"/><path d="M16 12h14l5 6-12 11-12-11z" fill="${b}"/>`],
+['Успех','Голям успех в работата те чака.','Success. Great things are waiting for you at work.',`<path d="M17 8h30v14c0 24-30 24-30 0z" fill="${g}"/><path d="M17 12H7q0 16 13 17M47 12h10q0 16-13 17" fill="none" stroke="#b87a12" stroke-width="4"/><path d="M32 38v12" stroke="#b87a12" stroke-width="6"/><rect x="18" y="49" width="28" height="8" rx="2" fill="${r}"/>`],
+['Щастие','Щастието ще върви по петите ти.','Happiness. It will follow close at your heels.',`<path d="M18 56C2 28 12 9 32 9s30 19 14 47" fill="none" stroke="${b}" stroke-width="11" stroke-linecap="round"/><g fill="#fff"><circle cx="13" cy="38" r="2"/><circle cx="16" cy="22" r="2"/><circle cx="32" cy="9" r="2"/><circle cx="48" cy="22" r="2"/><circle cx="51" cy="38" r="2"/></g>`],
+['Нова кола','Нова кола и само зелени светофари.','A new car, and nothing but green lights.',`<path d="M14 32l7-15h22l8 15z" fill="${b}"/><path d="M21 30l4-9h6v9zM34 30v-9h7l5 9z" fill="#fff"/><rect x="4" y="30" width="56" height="17" rx="6" fill="${r}"/><g fill="${d}"><circle cx="17" cy="47" r="7"/><circle cx="47" cy="47" r="7"/></g><g fill="#fff"><circle cx="17" cy="47" r="2.5"/><circle cx="47" cy="47" r="2.5"/></g>`],
+['Знание','Ще научиш нещо, което ще промени годината ти.','Knowledge. You will learn something that changes your year.',`<path d="M32 17Q18 8 4 13v38q14-5 28 4 14-9 28-4V13q-14-5-28 4z" fill="${r}"/><path d="M32 17Q20 9 9 12v33q12-2 23 5 11-7 23-5V12q-11-3-23 5z" fill="#f3e3c4"/><path d="M32 17v33M15 21q6 0 11 3M15 29q6 0 11 3M49 21q-6 0-11 3M49 29q-6 0-11 3" stroke="${br}" stroke-width="2" fill="none"/>`],
+['Приятелство','Стари приятели и нови наздравици.','Friendship. Old friends and new toasts.',`<g transform="rotate(-14 20 32)"><path d="M10 12h18l-3 22q-6 6-12 0z" fill="${r}"/><path d="M19 36v16M11 53h16" stroke="${b}" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(14 44 32)"><path d="M36 12h18l-3 22q-6 6-12 0z" fill="${g}"/><path d="M45 36v16M37 53h16" stroke="${b}" stroke-width="4" stroke-linecap="round"/></g>`],
+['Късмет','Късметът ще те намери, когато най-малко го очакваш.','Luck. It will find you when you least expect it.',`<path d="M32 32q3 16 12 26" fill="none" stroke="${gr}" stroke-width="4" stroke-linecap="round"/><g fill="${gr}">${[0,90,180,270].map(a=>`<path transform="rotate(${a} 32 30)" d="M32 30C14 20 20 4 32 11 44 4 50 20 32 30z"/>`).join('')}</g>`],
+['Приключение','Чака те приключение, за което ще разказваш с години.','Adventure. One you will be telling stories about for years.',`<circle cx="32" cy="32" r="26" fill="${g}"/><circle cx="32" cy="32" r="20" fill="#fff"/><path d="M44 16L37 37 27 27z" fill="${r}"/><path d="M20 48l7-21 10 10z" fill="${b}"/><circle cx="32" cy="32" r="2.5" fill="${d}"/>`],
+['Изненада','Приятна изненада идва още преди да се стопи снегът.','A surprise. A happy one, before the snow melts.',`<path d="M32 18C10 18 14 0 32 16 50 0 54 18 32 18z" fill="none" stroke="${g}" stroke-width="5"/><rect x="10" y="29" width="44" height="29" fill="${r}"/><rect x="6" y="19" width="52" height="12" rx="2" fill="#e04450"/><path d="M32 19v39" stroke="${g}" stroke-width="8"/>`],
+['Мечта','Едно твое съкровено желание ще се сбъдне.','A dream. One of your dearest wishes will come true.',`<path d="M32 4l8.500 18 19.500 2.500-14.300 13.500 3.700 19.500L32 48l-17.400 9.500 3.700-19.500L4 24.500 23.500 22z" fill="${g}" stroke="#b87a12" stroke-width="3" stroke-linejoin="round"/>`]
+];
+const art=i=>`<svg viewBox="0 0 64 64" aria-hidden="true">${charms[i][3]}</svg>`;
+
+// Cross-stitch border
+const rows=['....#....','...###...','..##.##..','.##.#.##.','##.###.##','.##.#.##.','..##.##..','...###...','....#....'];
+const st=rows.map((l,y)=>[...l].map((c,x)=>c=='#'?`<path d="M${x*4+.6} ${y*4+4.6}l2.800 2.800m0-2.800l-2.800 2.800" stroke="#a3121f" stroke-width="1.500"/>`:'').join('')).join('');
+document.querySelectorAll('.stitch').forEach(e=>e.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="36" height="44">${st}</svg>`)}")`);
+
+// Pie texture: one coil of filo, painted once
+const T=1000, tex=document.createElement('canvas'); tex.width=tex.height=T;
+{
+ const c=tex.getContext('2d'), R=T/2, W=R/5.4, rnd=(a,z)=>a+Math.random()*(z-a);
+ c.translate(R,R); c.fillStyle='#8f4a12'; c.beginPath(); c.arc(0,0,R,0,TAU); c.fill();
+ const turns=6, rad=t=>W*.25+W*t/TAU, at=(t,o=0)=>[Math.cos(t)*(rad(t)+o),Math.sin(t)*(rad(t)+o)];
+ c.lineCap='round'; c.lineJoin='round';
+ for(const [w,col] of [[.98,'#a85a17'],[.84,'#c97a22'],[.66,'#dd9632'],[.44,'#ecb04a'],[.2,'#f6c86a']]){
+  c.beginPath(); for(let t=0;t<turns*TAU;t+=.05)c.lineTo(...at(t)); c.lineWidth=W*w; c.strokeStyle=col; c.stroke();
+ }
+ for(let i=0;i<1500;i++){ // wrinkles across the coil
+  const t=Math.sqrt(Math.random())*turns*TAU, o=rnd(-.42,.1)*W, l=rnd(.15,.4)*W, s=rnd(-6,6)/Math.max(40,rad(t));
+  c.beginPath(); c.moveTo(...at(t,o)); c.quadraticCurveTo(...at(t+s,o+l/2),...at(t+s/2,o+l));
+  c.lineWidth=rnd(1,3.5); c.strokeStyle=Math.random()<.55?'#8f4a1255':'#ffe3a077'; c.stroke();
+ }
+ for(let i=0;i<90;i++){ // browned patches
+  const t=Math.sqrt(Math.random())*turns*TAU,[x,y]=at(t,rnd(-.2,.2)*W);
+  c.fillStyle='#7a350c26'; c.beginPath(); c.ellipse(x,y,rnd(10,38),rnd(6,18),t+FRONT,0,TAU); c.fill();
+ }
+ for(let i=0;i<46;i++){ // sirene peeking through
+  const [x,y]=at(Math.sqrt(Math.random())*turns*TAU,rnd(-.3,.3)*W);
+  c.fillStyle='#fff6dc'; c.beginPath(); c.ellipse(x,y,rnd(3,8),rnd(3,6),rnd(0,3),0,TAU); c.fill();
+ }
+}
+
+let order=[], taken=[], rot=.3, mode='idle', pick=-1, spin=null, pull=null, shown=null, last=0;
+const cv=$('pan'), x=cv.getContext('2d');
+const crumbs=Array.from({length:110},()=>[Math.sqrt(Math.random())*.93,Math.random()*TAU,Math.random()*.008+.004]);
+
+function bake(){
+ const rest=charms.map((_,i)=>i).slice(1);
+ const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ order=mix([0,...mix(rest).slice(0,N-1)]); taken=[]; pick=-1; mode='idle'; // health is always in the pan
+}
+const left=()=>order.map((_,i)=>i).filter(i=>!taken.includes(i));
+const wedge=(c,i,R)=>{c.beginPath();c.moveTo(0,0);c.arc(0,0,R,i*S,(i+1)*S);c.closePath()};
+
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000); last=now;
+ const px=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1));
+ if(px&&cv.width!==px)cv.width=cv.height=px;
+ if(mode==='idle'&&!calm.matches&&document.activeElement!==cv)rot+=dt*.28;
+ if(spin){
+  const p=Math.min(1,(now-spin.t)/spin.ms); rot=spin.a+(spin.z-spin.a)*(1-(1-p)**3.4);
+  if(p===1){pick=spin.i;spin=null;mode='ready';ui()}
+ }
+ let out=0;
+ if(pull){out=Math.min(1,(now-pull.t)/(calm.matches?1:650));}
+ const w=cv.width,R=w*.385,h=w*.018;
+ x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,w,w);
+ x.fillStyle='#4a051066'; x.beginPath(); x.arc(w*.5,w*.525,R*1.17,0,TAU); x.fill();
+ x.translate(w/2,w/2);
+ // pan, handles turn with it
+ x.save(); x.rotate(rot); x.strokeStyle='#5b6670'; x.lineWidth=w*.02;
+ for(const a of [0,Math.PI]){x.save();x.rotate(a);x.beginPath();x.arc(R*1.13,0,R*.13,-1.4,1.4);x.stroke();x.restore()}
+ x.restore();
+ let q=x.createLinearGradient(-R,-R,R,R); q.addColorStop(0,'#e3e9ec'); q.addColorStop(.5,'#8a959d'); q.addColorStop(1,'#56616a');
+ x.fillStyle=q; x.beginPath(); x.arc(0,0,R*1.14,0,TAU); x.fill();
+ q=x.createLinearGradient(-R,-R,R,R); q.addColorStop(0,'#3d464d'); q.addColorStop(1,'#77828a');
+ x.fillStyle=q; x.beginPath(); x.arc(0,0,R*1.08,0,TAU); x.fill();
+ x.save(); x.rotate(rot); x.fillStyle='#e0a040';
+ for(const [r,a,s] of crumbs){x.beginPath();x.arc(Math.cos(a)*r*R,Math.sin(a)*r*R,s*R*1.4,0,TAU);x.fill()}
+ x.restore();
+ const place=(i,dy)=>{
+  const m=(i+.5)*S+rot, hot=i===pick&&mode!=='spin';
+  let o=R*(hot?.05:.012), k=1;
+  if(pull&&pull.i===i){const e=1-(1-out)**3;o=R*(.05+.2*e);k=1+.1*e}
+  x.save(); x.translate(Math.cos(m)*o,Math.sin(m)*o+dy-(hot?h*.5:0)); x.rotate(rot); x.scale(k,k);
+ };
+ const live=left().sort((p,q)=>(p===pick)-(q===pick));
+ const paint=l=>{
+  for(const i of l){
+   for(const [dy,col] of [[h,'#6b320c'],[h*.72,'#fff0cc'],[h*.36,'#a9611d']]){place(i,dy);wedge(x,i,R);x.fillStyle=col;x.fill();x.restore()}
+  }
+  for(const i of l){
+   place(i,0); wedge(x,i,R); x.save(); x.clip(); x.drawImage(tex,-R,-R,2*R,2*R); x.restore();
+   x.lineJoin='round'; x.lineWidth=w*(i===pick&&mode!=='spin'?.008:.002); x.strokeStyle=i===pick&&mode!=='spin'?'#fffaf0':'#7a350c'; x.stroke(); x.restore();
+  }
+ };
+ paint(live.filter(i=>i!==pick)); paint(live.filter(i=>i===pick));
+ // fixed light, so the turning reads as movement
+ q=x.createRadialGradient(-R*.45,-R*.5,0,-R*.45,-R*.5,R*1.7); q.addColorStop(0,'#fff3c855'); q.addColorStop(.45,'#fff3c800'); q.addColorStop(1,'#3a0d1055');
+ x.fillStyle=q; x.beginPath(); x.arc(0,0,R*1.08,0,TAU); x.fill();
+ // marker: the place in front of you
+ x.fillStyle='#fffaf0'; x.beginPath(); x.moveTo(0,R*1.13); x.lineTo(-w*.024,R*1.24); x.lineTo(w*.024,R*1.24); x.fill();
+ if(pull&&out===1){const i=pull.i;pull=null;taken.push(i);pick=-1;mode='shown';reveal(i)}
+ requestAnimationFrame(draw);
+}
+
+function ui(){
+ const n=left().length, busy=mode==='spin'||mode==='pull';
+ $('spin').disabled=busy; $('take').disabled=busy||pick<0;
+ $('spin').innerHTML=n?'Завърти<small lang="en">Spin</small>':'Нова баница<small lang="en">Bake a new one</small>';
+ $('say').textContent=mode==='spin'?'Върти се… Round it goes…':!n?'Тавата е празна. The pan is empty.':pick>=0?'Това е твоето парче. This piece is yours.':taken.length?`${n>1?"Остават":"Остава"} ${n}. ${n} left in the pan.`:'Във всяко парче има късмет. Every piece hides a charm.';
+ $('drawn').innerHTML=taken.map(i=>`<button data-i="${i}" title="${charms[order[i]][0]}" aria-label="${charms[order[i]][0]}">${art(order[i])}</button>`).join('');
+}
+function go(){
+ if(mode==='spin'||mode==='pull')return;
+ const l=left(); if(!l.length){bake();return ui()}
+ const i=l[Math.random()*l.length|0], a=rot%TAU;
+ let z=FRONT-(i+.5)*S; while(z<a+TAU*(calm.matches?0:4))z+=TAU;
+ pick=-1; mode='spin'; spin={i,a,z,t:performance.now(),ms:calm.matches?1:4600}; ui();
+}
+function take(i){
+ if(mode==='spin'||mode==='pull'||i<0||taken.includes(i))return;
+ pick=i; mode='pull'; pull={i,t:performance.now()}; ui();
+}
+function reveal(i){
+ const f=charms[order[i]]; shown=i;
+ for(const [id,s] of [['L',-1],['R',1]]){ // the piece, cut down the middle
+  const c=$(id).getContext('2d'),R=370,a=-FRONT; c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,400,400); c.translate(200,388);
+  for(const [dy,col] of [[8,'#6b320c'],[4,'#fff0cc'],[0,0]]){
+   c.save(); c.translate(0,dy); c.beginPath(); c.moveTo(0,0); c.arc(0,0,R,s<0?a-S/2:a,s<0?a:a+S/2); c.closePath();
+   if(col){c.fillStyle=col;c.fill()}else{c.clip();c.rotate(a-(i+.5)*S);c.drawImage(tex,-R,-R,2*R,2*R)}
+   c.restore();
+  }
+ }
+ $('charm').innerHTML=art(order[i]); $('name').textContent=f[0]; $('bg').textContent=f[1]; $('en').textContent=f[2];
+ ui(); $('dlg').showModal();
+}
+const hit=e=>{
+ const b=cv.getBoundingClientRect(),X=e.clientX-b.left-b.width/2,Y=e.clientY-b.top-b.height/2;
+ if(Math.hypot(X,Y)>b.width*.41)return -1;
+ const i=Math.floor((((Math.atan2(Y,X)-rot)%TAU+TAU)%TAU)/S); return taken.includes(i)?-1:i;
+};
+cv.addEventListener('pointerdown',e=>e.preventDefault());
+cv.addEventListener('mousedown',e=>e.preventDefault()); // keep mouse clicks from pausing the idle turn
+cv.addEventListener('click',e=>take(hit(e)));
+cv.addEventListener('keydown',e=>{
+ if(mode==='spin'||mode==='pull')return;
+ const l=left(); if(!l.length)return;
+ const s={ArrowRight:1,ArrowLeft:-1}[e.key];
+ if(s){e.preventDefault();const k=l.indexOf(pick);pick=k<0?l[0]:l[(k+s+l.length)%l.length];mode='ready';ui()}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();take(pick)}
+});
+$('spin').addEventListener('click',go);
+$('take').addEventListener('click',()=>take(pick));
+$('close').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('dlg').addEventListener('close',()=>{if(mode==='shown')mode='idle';ui()});
+$('drawn').addEventListener('click',e=>{const t=e.target.closest('button');if(t&&mode!=='spin'&&mode!=='pull')reveal(+t.dataset.i)});
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({order,taken,rot}));
+const start=s=>{
+ bake();
+ if(s?.order?.length===N&&s.order.every(i=>charms[i])){order=s.order;taken=s.taken||[];rot=s.rot||0}
+ ui(); requestAnimationFrame(draw);
+};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
