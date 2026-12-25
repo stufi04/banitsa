@@ -68,6 +68,20 @@ const ok = m => { n++; console.log('ok  ' + m); };
 for (const size of [1, 31, 2.5, '8', null]) assert.equal((await call('/api/b', { size })).status, 400);
 assert.equal((await call('/api/b/zzzzzzzzzz', null, 'GET')).status, 404);
 ok('bad sizes and unknown links are refused');
+{ // what search engines and AI assistants read, without running any JavaScript
+  const get = async p => { const r = await fetch(base + p); return { r, h: await r.text() }; };
+  for (const [p, title, text] of [['/', 'Виртуална баница', 'Традицията'], ['/bg', 'Виртуална баница', 'дрянови'], ['/en', 'Virtual banitsa', 'dogwood'], ['/es', 'Banitsa de la suerte virtual', 'cornejo']]) {
+    const { r, h } = await get(p);
+    assert(h.match(/<title>(.*?)<\/title>/)[1].includes(title) && h.includes(text), p);
+    assert(h.includes(`rel="canonical" href="https://banitsa.app${p}"`) && h.includes('hreflang="es"'), p);
+    assert(!r.headers.get('x-robots-tag'), p);
+  }
+  ok('each language has its own readable page');
+  assert.match((await get('/b/zzzzzzzzzz')).r.headers.get('x-robots-tag'), /noindex/);
+  assert.match((await get('/robots.txt')).h, /^Sitemap: /m);
+  assert.match((await get('/sitemap.xml')).h, /<loc>https:\/\/banitsa\.app\/en<\/loc>/);
+  ok('shared banitsas stay out of search; robots.txt and the sitemap are served');
+}
 await cleanUp();
 for (const b of made) assert.equal((await call(`/api/b/${b.id}`, null, 'GET')).status, 404);
 console.log(`${n} checks passed, ${made.length} test banitsas deleted`);

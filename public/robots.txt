@@ -1,0 +1,6 @@
+# Everyone is welcome, search engines and AI assistants included.
+# Shared banitsas (/b/...) are private to their guests: those pages ask not to be indexed.
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://banitsa.app/sitemap.xml

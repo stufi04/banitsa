@@ -118,6 +118,8 @@ function draw(now){
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const [,route,ID]=location.pathname.match(/^\/(new|b)?\/?([a-z0-9]{10})?\/?$/)||[];
 const shared=route==='b';
+const langHome=/^\/(bg|en|es)\/?$/.test(location.pathname); // the home page at its own address per language
+const isHome=langHome||/^\/(index\.html)?$/.test(location.pathname);
 let solo=[];           // solo pan: charm index per piece
 let room=null;         // shared pan, as the server describes it
 let host=null;         // host key, when this browser made the banitsa
@@ -324,14 +326,14 @@ $('dlg').onclose=()=>{if(mode==='shown')mode='idle';ui()};
 const retitle=()=>{ // the host's own name for the banitsa stays as written
  const own=!$('table').hidden&&room?.title;
  $('title').textContent=own||tr('title');
- document.title=own||tr(route==='new'?'make':'title');
+ document.title=own||tr(route==='new'?'make':isHome?'pageTitle':'title');
 };
 function language(){
  translate();retitle();
  $('langnow').textContent=current().toUpperCase();$('langpick').querySelector('select').value=current();
  for(const b of document.querySelectorAll('#lang button'))b.setAttribute('aria-pressed',b.dataset.l===current());
 }
-const useLang=l=>{setLang(l);language();onLang()};
+const useLang=l=>{setLang(l);if(langHome)history.replaceState(null,'','/'+l);language();onLang()};
 $('lang').onclick=e=>{const l=e.target.dataset.l;if(l)useLang(l)};
 $('langpick').onchange=e=>useLang(e.target.value); // phones: the same choice as a dropdown
 
@@ -366,7 +368,7 @@ for(const b of document.querySelectorAll('.site'))b.onclick=async()=>{
  setTimeout(()=>{b.textContent=tr('site')},2500);
 };
 $('imake').hidden=route==='new';
-$('home').hidden=!route&&location.pathname==='/'; // every page but the main one
+$('home').hidden=isHome; // every page but the main one
 $('visit').hidden=!shared;
 $('about').onclick=()=>$('info').showModal();
 $('iclose').onclick=()=>$('info').close();
@@ -376,5 +378,5 @@ setKind(store.get('kind'));showKind();
 language();
 if(route==='new')setup();
 else if(shared&&ID)enter();
-else if(shared||!/^\/(index\.html)?$/.test(location.pathname))gone();
+else if(!isHome)gone();
 else{$('table').hidden=false;onLang=ui;bakeSolo();ui();requestAnimationFrame(draw)}

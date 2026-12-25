@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { LANGS, words } from '../public/i18n.js';
 
 const CHARMS = 16; // number of entries in public/charms.js
 const HEALTH = 0; // index of the health charm, always baked in when there is room
@@ -116,6 +117,46 @@ export class Banitsa extends DurableObject {
   }
 }
 
+const SITE = 'https://banitsa.app';
+/** The page with its text already in it, for search engines, AI assistants and anyone without JavaScript. */
+async function page(req, env, path) {
+  const h = new Headers(req.headers);
+  h.delete('if-none-match'); // the file's own tag says nothing about the text added here
+  h.delete('if-modified-since');
+  const res = await env.ASSETS.fetch(new Request(new URL('/', req.url), { method: req.method, headers: h }));
+  const out = new Response(res.body, res);
+  out.headers.delete('etag');
+  out.headers.delete('last-modified');
+  if (path.startsWith('/b/')) out.headers.set('x-robots-tag', 'noindex, nofollow'); // a family's banitsa stays theirs
+  if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return out;
+
+  const p = path.replace(/^\/|\/$/g, ''), home = p === '' || LANGS.includes(p), lang = LANGS.includes(p) ? p : 'bg', w = words[lang];
+  const rw = new HTMLRewriter()
+    .on('html', { element(e) { e.setAttribute('lang', lang); } })
+    .on('[data-t]', { element(e) { const t = w[e.getAttribute('data-t')]; if (typeof t === 'string') e.setInnerContent(t); } });
+  if (home) {
+    const set = v => ({ element(e) { e.setAttribute('content', v); } });
+    const about = {
+      '@context': 'https://schema.org', '@type': 'WebApplication', name: w.title, alternateName: 'banitsa.app', url: `${SITE}/${p}`,
+      description: w.pageText, inLanguage: LANGS, image: `${SITE}/preview.jpg`, applicationCategory: 'GameApplication',
+      operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    };
+    rw.on('title', { element(e) { e.setInnerContent(w.pageTitle); } })
+      .on('meta[name="description"]', set(w.pageText))
+      .on('meta[property="og:title"]', set(w.title))
+      .on('meta[property="og:description"]', set(w.siteText))
+      .on('#title', { element(e) { e.setInnerContent(w.title); } })
+      .on('#table', { element(e) { e.removeAttribute('hidden'); } })
+      .on('head', { element(e) {
+        e.append(`<link rel="canonical" href="${SITE}/${p}">`
+          + LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}/${l}">`).join('')
+          + `<link rel="alternate" hreflang="x-default" href="${SITE}/">`
+          + `<script type="application/ld+json">${JSON.stringify(about)}</script>`, { html: true });
+      } });
+  }
+  return rw.transform(out);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), path = url.pathname;
@@ -139,6 +180,7 @@ export default {
     }
     const m = path.match(/^\/api\/b\/([a-z0-9]{10})(\/[a-z]+)?$/);
     if (m) return env.BANITSA.get(env.BANITSA.idFromName(m[1])).fetch(req);
-    return path.startsWith('/api/') ? fail('not found', 404) : env.ASSETS.fetch(req);
+    if (path.startsWith('/api/')) return fail('not found', 404);
+    return /^\/(bg|en|es|new|b\/.*)?\/?$/.test(path) ? page(req, env, path) : env.ASSETS.fetch(req);
   },
 };

@@ -9,7 +9,7 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application", // /new and /b/<id> all serve index.html
-    "run_worker_first": ["/api/*", "/", "/new", "/b/*"] // pages too, so www can redirect
+    "run_worker_first": ["/api/*", "/", "/bg", "/en", "/es", "/new", "/b/*"] // pages too: the worker fills in their text and redirects www
   },
   "durable_objects": { "bindings": [{ "name": "BANITSA", "class_name": "Banitsa" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Banitsa"] }],

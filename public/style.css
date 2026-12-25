@@ -178,3 +178,5 @@ footer{padding:6px 16px 18px;text-align:center}footer p{margin:0 auto}
 .note h2.longer{font-size:22px;line-height:1.25}
 .note h2:has(+[hidden]){margin-bottom:20px}
 .note p.own{font-size:22px;font-weight:700}
+.langs{margin:6px 0 0;font-size:16px}
+.langs a{color:var(--red);display:inline-block;padding:8px 0}

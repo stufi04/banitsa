@@ -1,13 +1,15 @@
 // All text on the page, in each language. Fortunes are in the same order as public/charms.js.
 export const LANGS = ['bg', 'en', 'es'];
 
-const words = {
+export const words = {
   bg: {
-    title: 'Баница с късмети', lead: 'Завърти тавата и вземи парчето, което спре пред теб.',
+    title: 'Баница с късмети', pageTitle: 'Виртуална баница с късмети онлайн | banitsa.app',
+    pageText: 'Завърти виртуалната баница и изтегли късмета си за Нова година. Направи обща баница и прати линка на семейството и приятелите. Безплатно, без регистрация.',
+    lead: 'Завърти тавата и вземи парчето, което спре пред теб.',
     pan: 'Баница. Със стрелките наляво и надясно избираш парче, с Enter го вземаш.', language: 'Език', filling: 'Плънка', cheese: 'Сирене', leek: 'Праз', pumpkin: 'Тиква',
     tip: 'Подкрепи сайта', tipShort: 'Подкрепи', enjoyed: 'Хареса ли ти?', tipOut: 'Отвори в Ko-fi', tipWait: 'Зарежда се…', tipText: 'Сайтът е безплатен и без реклами. Ако ти харесва, можеш да помогнеш за разходите.',
     info: 'За сайта', infoTitle: 'Една баница, много домове',
-    infoFor: 'Този сайт е за семейства и приятели, които не могат да са заедно на масата по празниците. Всеки отваря един и същ линк, където и да се намира, и тегли късмет от общата баница.',
+    infoFor: 'banitsa.app е виртуална баница с късмети за семейства и приятели, които не могат да са заедно на масата по празниците. Всеки отваря един и същ линк, където и да се намира, и тегли късмет от общата баница.',
     infoTradition: 'Традицията',
     infoTradition1: 'Баницата с късмети е сред най-обичаните български обичаи за Нова година. В много семейства я правят и на Бъдни вечер или Коледа. Между корите се слагат късмети за всеки на масата.',
     infoTradition2: 'По стар обичай късметите са дрянови клонки, защото дрянът е символ на здраве и сила. Пъпките по клонката показват какво носи годината: здраве, любов, пари, път. Често се слага и монета, а днес много хора пишат пожелания на листчета.',
@@ -39,11 +41,13 @@ const words = {
     noNet: 'Няма връзка', noNetText: 'Провери интернета и презареди страницата.',
   },
   en: {
-    title: 'Banitsa with fortunes', lead: 'Spin the pan and take the piece that stops in front of you.',
+    title: 'Banitsa with fortunes', pageTitle: 'Virtual banitsa with fortunes online | banitsa.app',
+    pageText: 'Spin a virtual Bulgarian banitsa and draw your New Year’s fortune. Make a shared one and send the link to family and friends. Free, no account needed.',
+    lead: 'Spin the pan and take the piece that stops in front of you.',
     pan: 'Banitsa. Left and right arrows choose a piece, Enter takes it.', language: 'Language', filling: 'Filling', cheese: 'Cheese', leek: 'Leek', pumpkin: 'Pumpkin',
     tip: 'Support this site', tipShort: 'Support', enjoyed: 'Enjoyed it?', tipOut: 'Open on Ko-fi', tipWait: 'Loading…', tipText: 'This site is free and has no ads. If you like it, you can help cover its costs.',
     info: 'About', infoTitle: 'One banitsa, many homes',
-    infoFor: 'This site is for families and friends who can’t be together at the table over the holidays. Everyone opens the same link, wherever they are, and draws a fortune from one shared banitsa.',
+    infoFor: 'banitsa.app is a virtual banitsa with fortunes, for families and friends who can’t be together at the table over the holidays. Everyone opens the same link, wherever they are, and draws a fortune from one shared banitsa.',
     infoTradition: 'The tradition',
     infoTradition1: 'Banitsa is a Bulgarian pastry of thin filo sheets, usually filled with eggs and white cheese. Banitsa with fortunes (баница с късмети) is one of Bulgaria’s best-loved New Year customs, and many families also make it for Christmas Eve or Christmas. A fortune for each person at the table is tucked between the sheets.',
     infoTradition2: 'By old custom the fortunes are dogwood twigs, because dogwood stands for health and strength. The buds on each twig tell what the year will bring: health, love, money, travel. A coin often goes in too, and today many people write wishes on slips of paper.',
@@ -75,11 +79,13 @@ const words = {
     noNet: 'No connection', noNetText: 'Check your connection and reload the page.',
   },
   es: {
-    title: 'Banitsa de la suerte', lead: 'Gira la bandeja y toma el trozo que se detenga frente a ti.',
+    title: 'Banitsa de la suerte', pageTitle: 'Banitsa de la suerte virtual, online | banitsa.app',
+    pageText: 'Gira una banitsa búlgara virtual y saca tu fortuna de Año Nuevo. Crea una compartida y envía el enlace a tu familia y amigos. Gratis y sin registro.',
+    lead: 'Gira la bandeja y toma el trozo que se detenga frente a ti.',
     pan: 'Banitsa. Las flechas izquierda y derecha eligen un trozo, Intro lo toma.', language: 'Idioma', filling: 'Relleno', cheese: 'Queso', leek: 'Puerro', pumpkin: 'Calabaza',
     tip: 'Apoya este sitio', tipShort: 'Apoya', enjoyed: '¿Te gustó?', tipOut: 'Abrir en Ko-fi', tipWait: 'Cargando…', tipText: 'Este sitio es gratis y no tiene anuncios. Si te gusta, puedes ayudar con los gastos.',
     info: 'Acerca de', infoTitle: 'Una banitsa, muchos hogares',
-    infoFor: 'Este sitio es para familias y amigos que no pueden reunirse en la mesa durante las fiestas. Cada persona abre el mismo enlace, esté donde esté, y saca su fortuna de una banitsa compartida.',
+    infoFor: 'banitsa.app es una banitsa de la suerte virtual para familias y amigos que no pueden reunirse en la mesa durante las fiestas. Cada persona abre el mismo enlace, esté donde esté, y saca su fortuna de una banitsa compartida.',
     infoTradition: 'La tradición',
     infoTradition1: 'La banitsa es un pastel búlgaro de finas láminas de masa filo, normalmente relleno de huevo y queso blanco. La banitsa de la suerte (баница с късмети) es una de las costumbres de Año Nuevo más queridas de Bulgaria, y muchas familias también la preparan en Nochebuena o Navidad. Entre las láminas se esconde una fortuna para cada persona de la mesa.',
     infoTradition2: 'Según la costumbre antigua, las fortunas son ramitas de cornejo, porque el cornejo simboliza la salud y la fuerza. Las yemas de cada ramita indican qué traerá el año: salud, amor, dinero, viajes. A menudo se añade una moneda, y hoy mucha gente escribe deseos en papelitos.',
@@ -148,7 +154,9 @@ const fortunes = {
 const KEY = 'lang';
 let saved = null;
 try { saved = localStorage.getItem(KEY); } catch { /* private mode */ }
-let lang = [saved, ...(navigator.languages || []).map(l => l.slice(0, 2))].find(l => LANGS.includes(l)) || 'en';
+// An address like /en decides the language; otherwise the visitor's last choice, then their browser's
+const inPath = globalThis.location?.pathname.slice(1).replace(/\/$/, '');
+let lang = [inPath, saved, ...(navigator.languages || []).map(l => l.slice(0, 2))].find(l => LANGS.includes(l)) || 'en';
 
 export const current = () => lang;
 export const tr = (key, params = {}) => {
